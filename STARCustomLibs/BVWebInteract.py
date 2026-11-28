@@ -185,12 +185,15 @@ class BVWebTranslator:
         hashedID = self.hashUser(user_id)
         resp = requests.get(f"{self.API}/Election/{self.electionID}", cookies={'user_id': hashedID})
 
-        #if so return True, if not False, None on error
-        if resp.status_code == 200:
-            return False
-        elif resp.status_code == 400:
-            return True
-        return None
+
+        data = requests.get(f"{self.API}/Election/{self.electionID}",
+                    cookies={'temp_id': self.hashUser(user_id)}).json()
+        va = data['voterAuth']
+        can_vote = (data['election']['state'] == 'open'
+            and va['authorized_voter']
+            and (not va['has_voted'] or data['election']['settings'].get('ballot_updates')))
+
+        return not can_vote
     #get ballot, usually used to show user their ballot if they double vote attempt
     def getBallot(self, userID):
         pass

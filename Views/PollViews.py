@@ -126,7 +126,7 @@ class InitBallot(discord.ui.View):
             self.title = data['election']['title']
             self.description = data['election']["description"]
             self.candidates = data['election']['races'][0]['candidates']
-            self.titleTXT = [discord.Embed(title=self.title, description= self.description)]
+            self.titleTXT = [discord.Embed(title=self.title, description= "Click the button below to begin casting your ballot. Your ballot will appear as a discord message at the bottom of this channel.")]
 
             #Determine whether to use buttons or bullet points. Usually use buttons, unless a candidater is longer than 15 char or theres more than 20 cands
             buttons: bool = True
